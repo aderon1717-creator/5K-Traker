@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+ 
   :root {
     --bg: #F7F5F0;
     --surface: #FFFFFF;
@@ -28,7 +28,7 @@
     --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
     --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
   }
-
+ 
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #111110; --surface: #1C1C1A; --border: rgba(255,255,255,0.08); --border-strong: rgba(255,255,255,0.14);
@@ -40,7 +40,7 @@
       --race-bg: #2A0A18; --race-text: #F9A8D4; --race-border: #4A1028;
     }
   }
-
+ 
   body {
     font-family: 'Inter', sans-serif;
     background: var(--bg);
@@ -48,7 +48,7 @@
     min-height: 100vh;
     padding: 0 0 4rem;
   }
-
+ 
   /* HERO */
   .hero {
     background: var(--text-primary);
@@ -107,7 +107,46 @@
     line-height: 1;
   }
   .h-stat-lbl { font-size: 10px; opacity: 0.5; margin-top: 3px; }
-
+ 
+  /* PACE GOAL */
+  .pace-goal {
+    margin: 1rem 1.25rem 0;
+    background: linear-gradient(135deg, #1A1A18 0%, #2D2D28 100%);
+    border-radius: var(--radius-xl);
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .pace-goal-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+  }
+  .pace-goal-range {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1.1;
+  }
+  .pace-goal-range span {
+    font-size: 1rem;
+    font-weight: 500;
+    opacity: 0.5;
+  }
+  .pace-goal-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 2px;
+    font-style: italic;
+  }
+  @media (prefers-color-scheme: dark) {
+    .pace-goal { background: linear-gradient(135deg, #2A2A28 0%, #3A3A34 100%); }
+  }
+ 
   /* PROGRESS BAR */
   .overall-progress {
     padding: 1.25rem 1.25rem 0;
@@ -131,7 +170,7 @@
     font-size: 12px;
     color: var(--text-secondary);
   }
-
+ 
   /* LEGEND */
   .legend {
     display: flex;
@@ -151,7 +190,7 @@
     padding: 3px 10px 3px 7px;
   }
   .leg-dot { width: 8px; height: 8px; border-radius: 50%; }
-
+ 
   /* PHASES */
   .phase-section { padding: 1.25rem 1.25rem 0; }
   .phase-label {
@@ -176,7 +215,7 @@
     .pill-peak { background: #0F2A14; color: #86EFAC; }
   }
   .phase-desc { font-size: 12px; color: var(--text-muted); }
-
+ 
   /* WEEK CARD */
   .week-card {
     background: var(--surface);
@@ -219,14 +258,14 @@
     line-height: 1;
   }
   .wk-chev.open { transform: rotate(180deg); }
-
+ 
   .week-body {
     display: none;
     padding: 0 12px 14px;
     border-top: 0.5px solid var(--border);
   }
   .week-body.open { display: block; }
-
+ 
   .day-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
@@ -258,13 +297,13 @@
   .day-name { font-size: 9px; margin-bottom: 3px; opacity: 0.6; font-weight: 500; }
   .day-icon { font-size: 15px; line-height: 1; }
   .day-lbl { font-size: 9px; margin-top: 3px; font-weight: 500; line-height: 1.25; }
-
+ 
   .type-run { background: var(--run-bg); color: var(--run-text); border-color: var(--run-border); }
   .type-strength { background: var(--strength-bg); color: var(--strength-text); border-color: var(--strength-border); }
   .type-mobility { background: var(--mobility-bg); color: var(--mobility-text); border-color: var(--mobility-border); }
   .type-rest { background: var(--rest-bg); color: var(--rest-text); border-color: var(--rest-border); }
   .type-race { background: var(--race-bg); color: var(--race-text); border-color: var(--race-border); }
-
+ 
   .note-box {
     background: var(--bg);
     border-radius: var(--radius);
@@ -275,7 +314,7 @@
     line-height: 1.5;
     border: 0.5px solid var(--border);
   }
-
+ 
   /* RACE COUNTDOWN */
   .countdown {
     margin: 1.25rem 1.25rem 0;
@@ -293,7 +332,7 @@
     line-height: 1;
   }
   .countdown-sub { font-size: 12px; opacity: 0.5; margin-top: 0.4rem; }
-
+ 
   @media (max-width: 480px) {
     .hero-stats { grid-template-columns: repeat(2, 1fr); }
     .day-lbl { font-size: 8px; }
@@ -301,11 +340,11 @@
 </style>
 </head>
 <body>
-
+ 
 <div class="hero">
   <p class="hero-eyebrow">My Training Journey</p>
   <h1 class="hero-title">5K in<br><span>40–45</span> minutes</h1>
-  <p class="hero-sub">19 weeks · Strength + Running + Mobility · Race day Oct 18</p>
+  <p class="hero-sub">19 weeks · Strength + Running + Mobility · Race day Oct 18, 2026</p>
   <div class="hero-stats">
     <div class="h-stat"><div class="h-stat-val" id="s-done">0</div><div class="h-stat-lbl">Done</div></div>
     <div class="h-stat"><div class="h-stat-val" id="s-total">—</div><div class="h-stat-lbl">Total</div></div>
@@ -313,18 +352,24 @@
     <div class="h-stat"><div class="h-stat-val" id="s-pct">0%</div><div class="h-stat-lbl">Complete</div></div>
   </div>
 </div>
-
+ 
 <div class="overall-progress">
   <div class="prog-label"><span>Overall progress</span><span id="prog-pct-lbl">0%</span></div>
   <div class="prog-bar-wrap"><div class="prog-bar-fill" id="prog-bar" style="width:0%"></div></div>
 </div>
-
+ 
+<div class="pace-goal">
+  <div class="pace-goal-label">🎯 Goal Race Pace</div>
+  <div class="pace-goal-range">12:54 – 14:31 <span>/ mile</span></div>
+  <div class="pace-goal-sub">When your calves burn, remember — you're already capable of this.</div>
+</div>
+ 
 <div class="countdown">
   <p class="countdown-label">Days until race day</p>
   <p class="countdown-num" id="countdown-num">—</p>
-  <p class="countdown-sub">October 18, 2025 · Your PB awaits</p>
+  <p class="countdown-sub">October 18, 2026 · Your PB awaits</p>
 </div>
-
+ 
 <div class="legend">
   <div class="leg"><div class="leg-dot" style="background:#2563EB"></div>Run</div>
   <div class="leg"><div class="leg-dot" style="background:#D97706"></div>Strength</div>
@@ -332,15 +377,15 @@
   <div class="leg"><div class="leg-dot" style="background:#DB2777"></div>Race</div>
   <div class="leg"><div class="leg-dot" style="background:#9CA3AF"></div>Rest</div>
 </div>
-
+ 
 <div id="plan-root"></div>
-
+ 
 <script>
 const KEY = '5k_pb_tracker_v1';
 const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const ICONS = { run:'🏃', strength:'💪', mobility:'🧘', rest:'😴', race:'🏅' };
 const PHASE_COLORS = ['#2563EB','#D97706','#16A34A'];
-
+ 
 const PLAN = [
   // Phase 1: Build (weeks 1-6)
   { phase:0, days:['mobility','strength','run','strength','rest','run','rest'], notes:['Easy 20 min walk/run','Easy 30 min walk/run'] },
@@ -365,29 +410,29 @@ const PLAN = [
   { phase:2, days:['mobility','strength','run','strength','rest','run','rest'], notes:['20 min easy + strides','30 min easy'], note:'💡 Almost there — protect your legs.' },
   { phase:2, days:['mobility','rest','run','rest','rest','rest','race'], notes:['Easy 15 min shakeout','Race day!'] },
 ];
-
+ 
 const PHASE_META = [
   { label:'Phase 1 — Build', pillCls:'pill-build', desc:'Weeks 1–6 · Aerobic base + intro to strength' },
   { label:'Phase 2 — Push', pillCls:'pill-push', desc:'Weeks 7–13 · Speed work + progressive load' },
   { label:'Phase 3 — Peak & Taper', pillCls:'pill-peak', desc:'Weeks 14–19 · Sharpen + race day' },
 ];
-
-const startDate = new Date(2025, 5, 9); // June 9 2025 (Monday)
+ 
+const startDate = new Date(2026, 5, 9); // June 9 2026 (Monday)
 let done = {};
 try { const d = localStorage.getItem(KEY); if (d) done = JSON.parse(d); } catch(e){}
-
+ 
 function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e){} }
 function cid(w,d) { return `w${w}d${d}`; }
-
+ 
 function fmt(date) {
   return date.toLocaleDateString('en-US', { month:'short', day:'numeric' });
 }
-
+ 
 function buildPlan() {
   const root = document.getElementById('plan-root');
   let currentPhase = -1;
   let phaseEl = null;
-
+ 
   PLAN.forEach((week, wi) => {
     if (week.phase !== currentPhase) {
       currentPhase = week.phase;
@@ -397,23 +442,23 @@ function buildPlan() {
       phaseEl.innerHTML = `<div class="phase-label"><span class="phase-pill ${meta.pillCls}">${meta.label}</span><span class="phase-desc">${meta.desc}</span></div>`;
       root.appendChild(phaseEl);
     }
-
+ 
     const wStart = new Date(startDate);
     wStart.setDate(startDate.getDate() + wi * 7);
     const wEnd = new Date(wStart);
     wEnd.setDate(wStart.getDate() + 6);
-
+ 
     const active = week.days.filter(t => t !== 'rest').length;
     let runIdx = 0;
-
+ 
     const card = document.createElement('div');
     card.className = 'week-card';
     card.id = `wcard-${wi}`;
-
+ 
     const phColor = PHASE_COLORS[week.phase];
     const wDone = week.days.filter((t,di) => t !== 'rest' && done[cid(wi,di)]).length;
     const pct = active > 0 ? Math.round(wDone / active * 100) : 0;
-
+ 
     const cells = week.days.map((type, di) => {
       let label = type === 'run' ? week.notes[runIdx] : (type === 'strength' ? 'Strength' : type === 'mobility' ? 'Mobility' : type === 'race' ? 'Race day!' : 'Rest');
       if (type === 'run') runIdx++;
@@ -428,7 +473,7 @@ function buildPlan() {
         <div class="day-lbl">${label}</div>
       </div>`;
     }).join('');
-
+ 
     card.innerHTML = `
       <div class="week-head" onclick="toggleWeek(${wi})" role="button" aria-expanded="false" id="whead-${wi}">
         <span class="wk-num">Week ${wi+1}</span>
@@ -445,7 +490,7 @@ function buildPlan() {
     phaseEl.appendChild(card);
   });
 }
-
+ 
 function toggleWeek(wi) {
   const body = document.getElementById(`wbody-${wi}`);
   const chev = document.getElementById(`wchev-${wi}`);
@@ -454,7 +499,7 @@ function toggleWeek(wi) {
   chev.classList.toggle('open', isOpen);
   head.setAttribute('aria-expanded', isOpen);
 }
-
+ 
 function toggleDay(wi, di, type) {
   if (type === 'rest') return;
   const id = cid(wi, di);
@@ -467,25 +512,25 @@ function toggleDay(wi, di, type) {
   }
   updateStats();
 }
-
+ 
 function updateStats() {
   const totalActive = PLAN.reduce((s, w) => s + w.days.filter(t => t !== 'rest').length, 0);
   const doneCount = Object.values(done).filter(Boolean).length;
   const pct = Math.round(doneCount / totalActive * 100);
-
+ 
   document.getElementById('s-done').textContent = doneCount;
   document.getElementById('s-total').textContent = totalActive;
   document.getElementById('s-pct').textContent = pct + '%';
   document.getElementById('prog-bar').style.width = pct + '%';
   document.getElementById('prog-pct-lbl').textContent = pct + '%';
-
+ 
   const today = new Date();
-  const race = new Date(2025, 9, 18);
+  const race = new Date(2026, 9, 18);
   const daysLeft = Math.max(0, Math.ceil((race - today) / (24*3600*1000)));
   const weeksLeft = Math.max(0, Math.ceil(daysLeft / 7));
   document.getElementById('s-weeks').textContent = weeksLeft;
   document.getElementById('countdown-num').textContent = daysLeft;
-
+ 
   PLAN.forEach((week, wi) => {
     const active = week.days.filter(t => t !== 'rest').length;
     const wDone = week.days.filter((t,di) => t !== 'rest' && done[cid(wi,di)]).length;
@@ -496,7 +541,7 @@ function updateStats() {
     if (pctEl) pctEl.textContent = p + '%';
   });
 }
-
+ 
 buildPlan();
 updateStats();
 </script>
